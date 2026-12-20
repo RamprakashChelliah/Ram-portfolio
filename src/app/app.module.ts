@@ -29,6 +29,7 @@ import { SkillsComponent } from './skills/skills.component';
 import { EngineeringComponent } from './engineering/engineering.component';
 import { RevealDirective } from './shared/reveal.directive';
 import { CountUpDirective } from './shared/count-up.directive';
+import { A11yModule } from '@angular/cdk/a11y';
 
 @NgModule({
   declarations: [
@@ -62,8 +63,9 @@ import { CountUpDirective } from './shared/count-up.directive';
     MatButtonModule,
     MatIconModule,
     MatTooltipModule,
-    HttpClientModule
-  ],
+    HttpClientModule,
+    A11yModule
+],
   providers: [],
   bootstrap: [AppComponent]
 })

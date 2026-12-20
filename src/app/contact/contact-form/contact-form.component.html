@@ -1,57 +1,90 @@
-<div class="popup-overlay" *ngIf="shouldOpenContact">
-    <div class="contact-form">
-        <div class="top">
-            <div class="close-icon">
-                <mat-icon (click)="onCloseContactForm(false)">close</mat-icon>
+<div class="modal-backdrop" *ngIf="shouldOpenContact">
+    <div class="modal-dialog">
+
+        <!-- Modal Header -->
+        <div class="modal-header">
+            <h3>Get In Touch</h3>
+
+            <div class="close-icon" (click)="onCloseContactForm(false)">
+                <mat-icon>close</mat-icon>
             </div>
         </div>
-        <div class="bottom">
+
+        <!-- Modal Body -->
+        <div class="modal-body">
+
+            <!-- <p class="modal-overview">
+                Have a question or want to discuss an opportunity?
+                Send me a message and I'll get back to you.
+            </p> -->
+
             <form [formGroup]="contactForm">
-                <mat-form-field appearance="outline">
-                    <mat-label>Your full name</mat-label>
-                    <input matInput formControlName="fullName" placeholder="Your full name" autocomplete="off">
-                    <mat-error *ngIf="contactForm.get('fullName')?.hasError('required')">
-                        Full name is required
-                    </mat-error>
-                    <mat-icon matSuffix>person</mat-icon>
-                </mat-form-field>
 
-                <mat-form-field appearance="outline">
-                    <mat-label>Your email address</mat-label>
-                    <input matInput formControlName="email" placeholder="Your email address" autocomplete="off">
-                    <mat-error *ngIf="contactForm.get('email')?.hasError('required')">
-                        Email is required
-                    </mat-error>
-                    <mat-error *ngIf="contactForm.get('email')?.hasError('email')">
-                        Please enter a valid email
-                    </mat-error>
-                    <mat-icon matSuffix>email</mat-icon>
-                </mat-form-field>
+                <div class="form-fields">
 
-                <mat-form-field appearance="outline">
-                    <mat-label>Your message</mat-label>
-                    <textarea matInput formControlName="message" placeholder="Your message"
-                        autocomplete="off"></textarea>
-                    <!-- Required validation -->
-                    <mat-error *ngIf="contactForm.get('message')?.hasError('required')">
-                        Message is required
-                    </mat-error>
+                    <!-- Full Name -->
+                    <mat-form-field appearance="outline" class="dark-form-field">
+                        <mat-label>Your full name</mat-label>
+                        <input matInput
+                            formControlName="fullName"
+                            placeholder="Your full name"
+                            autocomplete="off">
+                        <mat-error *ngIf="contactForm.get('fullName')?.hasError('required')">
+                            Full name is required
+                        </mat-error>
+                        <mat-icon matSuffix>person</mat-icon>
+                    </mat-form-field>
 
-                    <!-- Min length validation -->
-                    <mat-error *ngIf="contactForm.get('message')?.hasError('minlength')">
-                        Message must be at least 10 characters long
-                    </mat-error>
+                    <!-- Email -->
+                    <mat-form-field appearance="outline" class="dark-form-field">
+                        <mat-label>Your email address</mat-label>
+                        <input matInput
+                            formControlName="email"
+                            placeholder="Your email address"
+                            autocomplete="off">
+                        <mat-error *ngIf="contactForm.get('email')?.hasError('required')">
+                            Email is required
+                        </mat-error>
+                        <mat-error *ngIf="contactForm.get('email')?.hasError('email')">
+                            Please enter a valid email
+                        </mat-error>
+                        <mat-icon matSuffix>email</mat-icon>
+                    </mat-form-field>
 
-                    <!-- Max length validation -->
-                    <mat-error *ngIf="contactForm.get('message')?.hasError('maxlength')">
-                        Message cannot exceed 500 characters
-                    </mat-error>
-                </mat-form-field>
-                <div class="button">
-                    <button mat-button [disabled]="contactForm.invalid" (click)="onSubmit()">
-                        <mat-icon>send</mat-icon> Send Message
+                    <!-- Message -->
+                    <mat-form-field appearance="outline" class="dark-form-field">
+                        <mat-label>Your message</mat-label>
+                        <textarea matInput
+                            formControlName="message"
+                            placeholder="Write your message..."
+                            rows="5"
+                            autocomplete="off"></textarea>
+
+                        <mat-error *ngIf="contactForm.get('message')?.hasError('required')">
+                            Message is required
+                        </mat-error>
+
+                        <mat-error *ngIf="contactForm.get('message')?.hasError('minlength')">
+                            Message must be at least 10 characters long
+                        </mat-error>
+
+                        <mat-error *ngIf="contactForm.get('message')?.hasError('maxlength')">
+                            Message cannot exceed 500 characters
+                        </mat-error>
+                    </mat-form-field>
+
+                </div>
+
+                <!-- Submit Button -->
+                <div class="form-actions">
+                    <button mat-button
+                        [disabled]="contactForm.invalid"
+                        (click)="onSubmit()">
+                        <mat-icon>send</mat-icon>
+                        Send Message
                     </button>
                 </div>
+
             </form>
         </div>
     </div>
