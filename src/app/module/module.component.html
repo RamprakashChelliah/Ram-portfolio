@@ -1,0 +1,67 @@
+<app-navigation-bar [isStandalonePage]="true" activeSection="projects"></app-navigation-bar>
+
+<main class="modules-page">
+  <div class="container">
+    <div class="modules-top">
+      <a routerLink="/home" class="btn btn-secondary back-link">
+        <mat-icon>arrow_back</mat-icon>
+        <span>Back to Portfolio</span>
+      </a>
+
+      <div class="section-header modules-header">
+        <span class="section-eyebrow">Module Specifications</span>
+        <h1 class="section-title">{{ projectName || 'HRMS' }} &amp; Payroll SaaS Modules</h1>
+        <p class="section-subtitle">
+          Select any module below to inspect the functional scope, compliance rules, and backend workflows I engineered.
+        </p>
+      </div>
+    </div>
+
+    <div class="modules-grid">
+      <button
+        type="button"
+        class="module-card glass-card"
+        *ngFor="let mod of moduleOverview"
+        (click)="getModuleDetail(mod)">
+        <div class="module-card-left">
+          <div class="module-icon" [ngStyle]="{'background-color': mod.backgroudColor}">
+            <img [src]="mod.icon" [alt]="mod.name" width="24" height="24">
+          </div>
+          <span class="module-name">{{ mod.name }}</span>
+        </div>
+        <mat-icon class="module-arrow">arrow_forward</mat-icon>
+      </button>
+    </div>
+  </div>
+
+  <!-- Module Detail Modal -->
+  <div class="modal-backdrop" *ngIf="activeModule !== null" (click)="onCloseActiveModule()">
+    <div class="modal-dialog glass-card" (click)="$event.stopPropagation()" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <div class="module-card-left">
+          <div class="module-icon" [ngStyle]="{'background-color': activeModule.backgroudColor}">
+            <img [src]="activeModule.icon" [alt]="activeModule.name" width="24" height="24">
+          </div>
+          <h3>{{ activeModule.name }}</h3>
+        </div>
+        <button type="button" class="close-btn" (click)="onCloseActiveModule()" aria-label="Close module details">
+          <mat-icon>close</mat-icon>
+        </button>
+      </div>
+
+      <div class="modal-body" *ngIf="activeModule.popUpDetail">
+        <p class="modal-overview">{{ activeModule.popUpDetail.overview }}</p>
+        <h4 class="modal-subheading">{{ activeModule.popUpDetail.subHeading }}</h4>
+
+        <div class="detail-sections">
+          <div class="detail-block" *ngFor="let detail of activeModule.popUpDetail.detail">
+            <h5>{{ detail.heading }}</h5>
+            <ul>
+              <li *ngFor="let description of detail.description">{{ description }}</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>

@@ -1,0 +1,53 @@
+<div class="container">
+  <div class="section-header" appReveal>
+    <span class="section-eyebrow">About Me</span>
+    <h2 class="section-title">Engineering scalable backend systems &amp; leading high-impact teams</h2>
+    <p class="section-subtitle">
+      From core API design to production stability, I focus on clean architecture, measurable performance, and reliable delivery.
+    </p>
+  </div>
+
+  <div class="about-grid">
+    <div class="about-narrative glass-card" appReveal>
+      <p class="lead-text">
+        I am a <strong>Senior .NET Backend Developer and Team Lead</strong> with over <strong>5 years of experience</strong>
+        architecting, building, and scaling enterprise <strong>HRMS and Payroll SaaS applications</strong>.
+      </p>
+      <p>
+        Throughout my career, I have worked on mission-critical backend modules—including Payroll processing,
+        Attendance &amp; Geo-Fencing, Leave Management, Timesheets, Workitem-Flow, Performance Tracking,
+        and Multi-Level Approval Workflows—supporting <strong>50+ enterprise clients</strong> in production.
+      </p>
+      <p>
+        Beyond hands-on backend development with <strong>C#</strong>, <strong>.NET Core (3.1 / 6 / 8)</strong>,
+        <strong>Microservices</strong>, and <strong>CQRS</strong>, I lead a team of <strong>7+ engineers</strong>,
+        driving architectural consistency, database optimization, CI/CD deployments, and root cause analysis for complex production issues.
+      </p>
+
+      <div class="pillars-list">
+        <div class="pillar-item" *ngFor="let pillar of pillars">
+          <div class="pillar-dot" aria-hidden="true"></div>
+          <div>
+            <h3>{{ pillar.title }}</h3>
+            <p>{{ pillar.description }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="highlights-grid">
+      <div
+        class="highlight-card glass-card"
+        *ngFor="let item of highlights; let i = index"
+        appReveal
+        [revealDelay]="i * 80">
+        <div class="highlight-icon">
+          <mat-icon>{{ item.icon }}</mat-icon>
+        </div>
+        <div class="highlight-value">{{ item.value }}</div>
+        <div class="highlight-label">{{ item.label }}</div>
+        <p class="highlight-detail">{{ item.detail }}</p>
+      </div>
+    </div>
+  </div>
+</div>

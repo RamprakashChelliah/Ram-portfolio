@@ -1,0 +1,89 @@
+<div class="container">
+  <div class="section-header" appReveal>
+    <span class="section-eyebrow">Architecture &amp; Engineering</span>
+    <h2 class="section-title">How I design reliable backend systems</h2>
+    <p class="section-subtitle">
+      Engineering decisions beyond syntax—how requests flow, how distributed data stays consistent, and how systems stay fast in production.
+    </p>
+  </div>
+
+  <!-- Interactive Architecture Explorer -->
+  <div class="arch-explorer glass-card" appReveal>
+    <div class="arch-tabs" role="tablist" aria-label="Backend architecture topics">
+      <button
+        type="button"
+        role="tab"
+        class="arch-tab"
+        *ngFor="let topic of topics"
+        [class.active]="activeTopicId === topic.id"
+        [attr.aria-selected]="activeTopicId === topic.id"
+        (click)="selectTopic(topic.id)">
+        <mat-icon>{{ topic.icon }}</mat-icon>
+        <span>{{ topic.shortTitle }}</span>
+      </button>
+    </div>
+
+    <div class="arch-content">
+      <div class="arch-info">
+        <div class="arch-info-header">
+          <div class="arch-icon-box">
+            <mat-icon>{{ activeTopic.icon }}</mat-icon>
+          </div>
+          <h3>{{ activeTopic.title }}</h3>
+        </div>
+        <p class="arch-summary">{{ activeTopic.summary }}</p>
+
+        <ul class="arch-practices">
+          <li *ngFor="let practice of activeTopic.practices">
+            <mat-icon>check</mat-icon>
+            <span>{{ practice }}</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Visual Request / Architecture Flow Diagram -->
+      <div class="arch-diagram" aria-label="Architecture flow diagram">
+        <div class="diagram-label">SYSTEM PIPELINE</div>
+        <div class="flow-nodes">
+          <ng-container *ngFor="let step of activeTopic.flowSteps; let last = last; let idx = index">
+            <div class="flow-node">
+              <span class="node-index">0{{ idx + 1 }}</span>
+              <span class="node-title">{{ step.label }}</span>
+              <span class="node-detail">{{ step.detail }}</span>
+            </div>
+            <div class="flow-arrow" *ngIf="!last" aria-hidden="true">
+              <mat-icon>arrow_forward</mat-icon>
+            </div>
+          </ng-container>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Achievements & Engineering Impact -->
+  <div class="impact-block">
+    <div class="impact-header" appReveal>
+      <span class="section-eyebrow">Verified Engineering Impact</span>
+      <h3 class="impact-title">Measurable results across production systems</h3>
+    </div>
+
+    <div class="metrics-grid">
+      <div
+        class="metric-card glass-card"
+        *ngFor="let m of metrics; let i = index"
+        appReveal
+        [revealDelay]="i * 60">
+        <div
+          class="metric-value"
+          appCountUp
+          [prefix]="m.prefix"
+          [targetValue]="m.value"
+          [suffix]="m.suffix">
+          {{ m.prefix }}{{ m.value }}{{ m.suffix }}
+        </div>
+        <div class="metric-label">{{ m.label }}</div>
+        <p class="metric-context">{{ m.context }}</p>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,59 @@
+<div class="container">
+  <div class="section-header" appReveal>
+    <span class="section-eyebrow">Technical Skills</span>
+    <h2 class="section-title">Production-tested engineering stack</h2>
+    <p class="section-subtitle">
+      Core technologies and architectural patterns used daily to deliver scalable enterprise applications.
+    </p>
+  </div>
+
+  <div class="filter-bar" role="tablist" aria-label="Filter skills by category" appReveal>
+    <button
+      type="button"
+      role="tab"
+      class="filter-tab"
+      [class.active]="activeCategory === 'all'"
+      [attr.aria-selected]="activeCategory === 'all'"
+      (click)="selectCategory('all')">
+      All Categories
+    </button>
+    <button
+      type="button"
+      role="tab"
+      class="filter-tab"
+      *ngFor="let cat of categories"
+      [class.active]="activeCategory === cat.id"
+      [attr.aria-selected]="activeCategory === cat.id"
+      (click)="selectCategory(cat.id)">
+      <mat-icon>{{ cat.icon }}</mat-icon>
+      <span>{{ cat.title }}</span>
+    </button>
+  </div>
+
+  <div class="skills-grid">
+    <article
+      class="skill-category-card glass-card"
+      *ngFor="let category of filteredCategories; let i = index"
+      appReveal
+      [revealDelay]="i * 60">
+      <div class="category-header">
+        <div class="category-icon" [style.--cat-accent]="category.accent">
+          <mat-icon>{{ category.icon }}</mat-icon>
+        </div>
+        <div>
+          <h3 class="category-title">{{ category.title }}</h3>
+          <p class="category-desc">{{ category.description }}</p>
+        </div>
+      </div>
+
+      <ul class="skill-items-list">
+        <li class="skill-item" *ngFor="let skill of category.items">
+          <div class="skill-item-top">
+            <span class="skill-name">{{ skill.name }}</span>
+          </div>
+          <span class="skill-note">{{ skill.note }}</span>
+        </li>
+      </ul>
+    </article>
+  </div>
+</div>

@@ -1,0 +1,101 @@
+<div class="container">
+  <div class="section-header" appReveal>
+    <span class="section-eyebrow">Project Showcase</span>
+    <h2 class="section-title">Enterprise systems engineered for scale</h2>
+    <p class="section-subtitle">
+      Deep dive into the production SaaS platform I architected and led—covering business challenges, technical decisions, and measurable impact.
+    </p>
+  </div>
+
+  <div class="projects-list">
+    <article
+      class="project-card glass-card"
+      *ngFor="let project of projects"
+      appReveal>
+      <div class="project-top">
+        <div class="project-title-block">
+          <span class="project-badge">{{ project.subtitle }}</span>
+          <h3 class="project-name">{{ project.name }}</h3>
+          <p class="project-overview">{{ project.overview }}</p>
+        </div>
+
+        <div class="project-actions">
+          <button
+            type="button"
+            class="btn btn-secondary"
+            (click)="toggleExpand(project.id)"
+            [attr.aria-expanded]="expandedProjectId === project.id">
+            <span>{{ expandedProjectId === project.id ? 'Hide Architecture Details' : 'Inspect Case Study' }}</span>
+            <mat-icon>{{ expandedProjectId === project.id ? 'expand_less' : 'expand_more' }}</mat-icon>
+          </button>
+
+          <button
+            *ngIf="project.hasModulesRoute"
+            type="button"
+            class="btn btn-primary"
+            (click)="openModulesPage()">
+            <span>Explore All 9 Modules</span>
+            <mat-icon>open_in_new</mat-icon>
+          </button>
+        </div>
+      </div>
+
+      <!-- Verified Results Strip -->
+      <div class="results-strip">
+        <span class="result-chip" *ngFor="let res of project.results">
+          <mat-icon>check_circle</mat-icon>
+          <span>{{ res }}</span>
+        </span>
+      </div>
+
+      <!-- Tech Stack -->
+      <div class="project-stack">
+        <span class="tech-pill" *ngFor="let tech of project.stack">{{ tech }}</span>
+      </div>
+
+      <!-- Expandable Case Study & Module Breakdown -->
+      <div class="project-details" *ngIf="expandedProjectId === project.id">
+        <div class="case-study-grid">
+          <div class="case-block">
+            <h4><mat-icon>report_problem</mat-icon> Business Problem</h4>
+            <p>{{ project.businessProblem }}</p>
+          </div>
+          <div class="case-block">
+            <h4><mat-icon>build_circle</mat-icon> Technical Solution</h4>
+            <p>{{ project.technicalSolution }}</p>
+          </div>
+          <div class="case-block">
+            <h4><mat-icon>engineering</mat-icon> My Contribution</h4>
+            <p>{{ project.contribution }}</p>
+          </div>
+          <div class="case-block">
+            <h4><mat-icon>psychology</mat-icon> Key Technical Decisions</h4>
+            <ul>
+              <li *ngFor="let dec of project.technicalDecisions">{{ dec }}</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="modules-preview">
+          <div class="modules-preview-header">
+            <h4>Core SaaS Modules Architected</h4>
+            <button type="button" class="link-btn" (click)="openModulesPage()">
+              View detailed module specifications <mat-icon>arrow_forward</mat-icon>
+            </button>
+          </div>
+          <div class="modules-mini-grid">
+            <div class="module-mini-card" *ngFor="let mod of project.modules" (click)="openModulesPage()">
+              <div class="module-mini-icon">
+                <mat-icon>{{ mod.icon }}</mat-icon>
+              </div>
+              <div>
+                <h5>{{ mod.name }}</h5>
+                <p>{{ mod.summary }}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+  </div>
+</div>

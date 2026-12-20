@@ -1,0 +1,156 @@
+<div class="container">
+  <div class="section-header" appReveal>
+    <span class="section-eyebrow">Get In Touch</span>
+    <h2 class="section-title">Let's build resilient backend systems together</h2>
+    <p class="section-subtitle">
+      Open to Senior .NET Backend Engineer, Software Engineer, and Team Lead opportunities across the UAE and globally.
+    </p>
+  </div>
+
+  <div class="contact-grid">
+    <!-- Left Column: Direct Channels & Resume -->
+    <div class="contact-info glass-card" appReveal>
+      <div class="info-intro">
+        <h3>Direct Channels</h3>
+        <p>
+          Whether you are hiring for a senior backend role, scaling a multi-tenant SaaS platform, or looking for technical leadership, I would welcome a conversation.
+        </p>
+      </div>
+
+      <div class="channel-list">
+        <div class="channel-item">
+          <div class="channel-icon">
+            <mat-icon>email</mat-icon>
+          </div>
+          <div class="channel-body">
+            <span class="channel-label">Email</span>
+            <a [href]="'mailto:' + emailId" class="channel-value">{{ emailId }}</a>
+          </div>
+          <button
+            type="button"
+            class="copy-btn"
+            (click)="copyEmail()"
+            [attr.aria-label]="copiedEmail ? 'Email copied' : 'Copy email address'"
+            [matTooltip]="copiedEmail ? 'Copied!' : 'Copy email'">
+            <mat-icon>{{ copiedEmail ? 'check' : 'content_copy' }}</mat-icon>
+          </button>
+        </div>
+
+        <a
+          [href]="linkedInUrl"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="channel-item channel-link">
+          <div class="channel-icon">
+            <mat-icon>work_outline</mat-icon>
+          </div>
+          <div class="channel-body">
+            <span class="channel-label">LinkedIn</span>
+            <span class="channel-value">linkedin.com/in/ramprakash-c-905300189</span>
+          </div>
+          <mat-icon class="external-icon">open_in_new</mat-icon>
+        </a>
+
+        <a
+          [href]="githubUrl"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="channel-item channel-link">
+          <div class="channel-icon">
+            <mat-icon>code</mat-icon>
+          </div>
+          <div class="channel-body">
+            <span class="channel-label">GitHub</span>
+            <span class="channel-value">github.com/RamprakashChelliah</span>
+          </div>
+          <mat-icon class="external-icon">open_in_new</mat-icon>
+        </a>
+      </div>
+
+      <div class="resume-cta-box">
+        <div>
+          <span class="resume-box-title">Need a quick overview?</span>
+          <span class="resume-box-sub">Download my latest PDF resume directly.</span>
+        </div>
+        <button type="button" class="btn btn-secondary" (click)="onClickDownloadCV()">
+          <mat-icon>download</mat-icon>
+          <span>Resume PDF</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="popup-overlay" *ngIf="shouldOpenContact">
+  <app-contact-form (dataEvent)="onCloseContactFormWithDownloadCV($event)"></app-contact-form>
+</div>
+
+    <!-- Right Column: Working Contact Form -->
+    <div class="contact-form-card glass-card" appReveal [revealDelay]="100">
+      <h3>Send a Message</h3>
+      <form [formGroup]="contactForm" (ngSubmit)="onSubmit()" class="contact-form">
+        <mat-form-field appearance="outline" class="dark-form-field">
+          <mat-label>Full Name</mat-label>
+          <input matInput formControlName="fullName" placeholder="e.g. Sarah Ahmed" autocomplete="name">
+          <mat-icon matSuffix>person</mat-icon>
+          <mat-error *ngIf="contactForm.get('fullName')?.hasError('required')">
+            Full name is required
+          </mat-error>
+          <mat-error *ngIf="contactForm.get('fullName')?.hasError('minlength')">
+            Name must be at least 3 characters
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="dark-form-field">
+          <mat-label>Email Address</mat-label>
+          <input matInput formControlName="email" placeholder="name@company.com" autocomplete="email">
+          <mat-icon matSuffix>email</mat-icon>
+          <mat-error *ngIf="contactForm.get('email')?.hasError('required')">
+            Email is required
+          </mat-error>
+          <mat-error *ngIf="contactForm.get('email')?.hasError('email')">
+            Please enter a valid email address
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="dark-form-field">
+          <mat-label>Message</mat-label>
+          <textarea
+            matInput
+            rows="4"
+            formControlName="message"
+            placeholder="Share role details, team context, or project scope..."
+            autocomplete="off"></textarea>
+          <mat-error *ngIf="contactForm.get('message')?.hasError('required')">
+            Message is required
+          </mat-error>
+          <mat-error *ngIf="contactForm.get('message')?.hasError('minlength')">
+            Message must be at least 10 characters
+          </mat-error>
+          <mat-error *ngIf="contactForm.get('message')?.hasError('maxlength')">
+            Message cannot exceed 500 characters
+          </mat-error>
+        </mat-form-field>
+
+        <div class="form-feedback success" *ngIf="submitStatus === 'success'" role="status">
+          <mat-icon>check_circle</mat-icon>
+          <span>Message sent successfully. Thank you for reaching out!</span>
+        </div>
+
+        <div class="form-feedback error" *ngIf="submitStatus === 'error'" role="alert">
+          <mat-icon>error_outline</mat-icon>
+          <span>
+            Unable to reach the mail server right now. Please email me directly at
+            <a [href]="'mailto:' + emailId">{{ emailId }}</a>.
+          </span>
+        </div>
+
+        <button
+          type="submit"
+          class="btn btn-primary submit-btn"
+          [disabled]="contactForm.invalid || isSubmitting">
+          <mat-icon>{{ isSubmitting ? 'hourglass_top' : 'send' }}</mat-icon>
+          <span>{{ isSubmitting ? 'Sending...' : 'Send Message' }}</span>
+        </button>
+      </form>
+    </div>
+  </div>
+</div>

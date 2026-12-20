@@ -1,0 +1,60 @@
+<header class="navbar" [class.scrolled]="isScrolled" role="banner">
+  <div class="container navbar-inner">
+    <a href="#home" class="brand" (click)="scrollToSection('home', $event)" aria-label="Ramprakash C - Home">
+      <span class="brand-mark" aria-hidden="true">RC</span>
+      <span class="brand-text">
+        <span class="brand-name">Ramprakash C</span>
+        <span class="brand-role">Senior .NET Engineer</span>
+      </span>
+    </a>
+
+    <nav class="nav-desktop" aria-label="Primary navigation">
+      <ul class="nav-list">
+        <li *ngFor="let item of navItems">
+          <a [href]="'#' + item.id" class="nav-link" [class.active]="activeSection === item.id"
+            (click)="scrollToSection(item.id, $event)" [attr.aria-current]="activeSection === item.id ? 'page' : null">
+            {{ item.label }}
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <div class="nav-actions">
+      <button type="button" class="btn btn-secondary nav-resume-btn" (click)="onClickDownloadCV()">
+        <mat-icon>download</mat-icon>
+        <span>Resume</span>
+      </button>
+
+      <button type="button" class="mobile-toggle" (click)="toggleMobileMenu()" [attr.aria-expanded]="mobileMenuOpen"
+        aria-controls="mobile-navigation" aria-label="Toggle navigation menu">
+        <mat-icon>{{ mobileMenuOpen ? 'close' : 'menu' }}</mat-icon>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Navigation Drawer -->
+  <nav id="mobile-navigation" class="nav-mobile" [class.open]="mobileMenuOpen" aria-label="Mobile navigation"
+    [attr.aria-hidden]="!mobileMenuOpen">
+    <div class="container nav-mobile-inner">
+      <ul class="mobile-nav-list">
+        <li *ngFor="let item of navItems">
+          <a [href]="'#' + item.id" class="mobile-nav-link" [class.active]="activeSection === item.id"
+            (click)="scrollToSection(item.id, $event)">
+            <span>{{ item.label }}</span>
+            <mat-icon>arrow_forward</mat-icon>
+          </a>
+        </li>
+      </ul>
+      <div class="mobile-nav-footer">
+        <button type="button" class="btn btn-primary mobile-resume-btn" (click)="onClickDownloadCV()">
+          <mat-icon>download</mat-icon>
+          <span>Download Resume</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<div class="popup-overlay" *ngIf="shouldOpenContact">
+  <app-contact-form (dataEvent)="onCloseContactFormWithDownloadCV($event)"></app-contact-form>
+</div>
