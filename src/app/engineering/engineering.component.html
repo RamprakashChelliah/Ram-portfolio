@@ -1,49 +1,33 @@
 <div class="container">
-  <div class="section-header" appReveal>
-    <span class="section-eyebrow">Architecture &amp; Engineering</span>
-    <h2 class="section-title">How I design reliable backend systems</h2>
-    <p class="section-subtitle">
-      Engineering decisions beyond syntax—how requests flow, how distributed data stays consistent, and how systems stay fast in production.
-    </p>
-  </div>
+  <div class="editorial-layout">
+    <aside class="chapter-aside" appReveal>
+      <span class="chapter-index">05 / ENGINEERING &amp; IMPACT</span>
+      <h2 class="chapter-title">How I architect reliable systems</h2>
+      <p class="chapter-subtitle">
+        Backend architecture patterns, distributed consistency, database tuning, and verified production impact.
+      </p>
+    </aside>
 
-  <!-- Interactive Architecture Explorer -->
-  <div class="arch-explorer glass-card" appReveal>
-    <div class="arch-tabs" role="tablist" aria-label="Backend architecture topics">
-      <button
-        type="button"
-        role="tab"
-        class="arch-tab"
-        *ngFor="let topic of topics"
-        [class.active]="activeTopicId === topic.id"
-        [attr.aria-selected]="activeTopicId === topic.id"
-        (click)="selectTopic(topic.id)">
-        <mat-icon>{{ topic.icon }}</mat-icon>
-        <span>{{ topic.shortTitle }}</span>
-      </button>
-    </div>
-
-    <div class="arch-content">
-      <div class="arch-info">
-        <div class="arch-info-header">
-          <div class="arch-icon-box">
-            <mat-icon>{{ activeTopic.icon }}</mat-icon>
-          </div>
-          <h3>{{ activeTopic.title }}</h3>
-        </div>
-        <p class="arch-summary">{{ activeTopic.summary }}</p>
-
-        <ul class="arch-practices">
-          <li *ngFor="let practice of activeTopic.practices">
-            <mat-icon>check</mat-icon>
-            <span>{{ practice }}</span>
-          </li>
-        </ul>
+    <div class="chapter-body">
+      <!-- Interactive Architecture Tabs -->
+      <div class="arch-tabs" role="tablist" aria-label="Backend architecture topics" appReveal>
+        <button
+          type="button"
+          role="tab"
+          class="arch-tab"
+          *ngFor="let topic of topics"
+          [class.active]="activeTopicId === topic.id"
+          [attr.aria-selected]="activeTopicId === topic.id"
+          (click)="selectTopic(topic.id)">
+          <mat-icon>{{ topic.icon }}</mat-icon>
+          <span>{{ topic.shortTitle }}</span>
+        </button>
       </div>
 
-      <!-- Visual Request / Architecture Flow Diagram -->
-      <div class="arch-diagram" aria-label="Architecture flow diagram">
-        <div class="diagram-label">SYSTEM PIPELINE</div>
+      <div class="arch-panel" appReveal>
+        <h3 class="arch-title">{{ activeTopic.title }}</h3>
+        <p class="arch-summary">{{ activeTopic.summary }}</p>
+
         <div class="flow-nodes">
           <ng-container *ngFor="let step of activeTopic.flowSteps; let last = last; let idx = index">
             <div class="flow-node">
@@ -56,33 +40,32 @@
             </div>
           </ng-container>
         </div>
+
+        <ul class="arch-practices">
+          <li *ngFor="let practice of activeTopic.practices">
+            <mat-icon>check</mat-icon>
+            <span>{{ practice }}</span>
+          </li>
+        </ul>
       </div>
-    </div>
-  </div>
 
-  <!-- Achievements & Engineering Impact -->
-  <div class="impact-block">
-    <div class="impact-header" appReveal>
-      <span class="section-eyebrow">Verified Engineering Impact</span>
-      <h3 class="impact-title">Measurable results across production systems</h3>
-    </div>
-
-    <div class="metrics-grid">
-      <div
-        class="metric-card glass-card"
-        *ngFor="let m of metrics; let i = index"
-        appReveal
-        [revealDelay]="i * 60">
-        <div
-          class="metric-value"
-          appCountUp
-          [prefix]="m.prefix"
-          [targetValue]="m.value"
-          [suffix]="m.suffix">
-          {{ m.prefix }}{{ m.value }}{{ m.suffix }}
+      <!-- Editorial Impact Numerals (Hairline Grid, No Dashboard Cards) -->
+      <div class="impact-editorial" appReveal>
+        <h4 class="impact-heading">Verified Production Impact</h4>
+        <div class="impact-grid">
+          <div class="impact-cell" *ngFor="let m of metrics">
+            <div
+              class="impact-num"
+              appCountUp
+              [prefix]="m.prefix"
+              [targetValue]="m.value"
+              [suffix]="m.suffix">
+              {{ m.prefix }}{{ m.value }}{{ m.suffix }}
+            </div>
+            <div class="impact-label">{{ m.label }}</div>
+            <p class="impact-context">{{ m.context }}</p>
+          </div>
         </div>
-        <div class="metric-label">{{ m.label }}</div>
-        <p class="metric-context">{{ m.context }}</p>
       </div>
     </div>
   </div>

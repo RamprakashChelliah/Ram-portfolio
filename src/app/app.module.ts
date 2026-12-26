@@ -29,7 +29,7 @@ import { SkillsComponent } from './skills/skills.component';
 import { EngineeringComponent } from './engineering/engineering.component';
 import { RevealDirective } from './shared/reveal.directive';
 import { CountUpDirective } from './shared/count-up.directive';
-import { A11yModule } from '@angular/cdk/a11y';
+import { TiltDirective } from './shared/tilt.directive';
 
 @NgModule({
   declarations: [
@@ -49,7 +49,8 @@ import { A11yModule } from '@angular/cdk/a11y';
     SkillsComponent,
     EngineeringComponent,
     RevealDirective,
-    CountUpDirective
+    CountUpDirective,
+    TiltDirective
   ],
   imports: [
     BrowserModule,
@@ -63,9 +64,8 @@ import { A11yModule } from '@angular/cdk/a11y';
     MatButtonModule,
     MatIconModule,
     MatTooltipModule,
-    HttpClientModule,
-    A11yModule
-],
+    HttpClientModule
+  ],
   providers: [],
   bootstrap: [AppComponent]
 })

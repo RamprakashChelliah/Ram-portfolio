@@ -1,6 +1,7 @@
 import { Component, HostListener, Input, OnDestroy, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { DownloadFileService } from '../service/download-file.service';
+import { PortfolioTheme, ThemeService } from '../service/theme.service';
 
 export interface NavItem {
   id: string;
@@ -17,9 +18,11 @@ export class NavigationBarComponent implements OnInit, OnDestroy {
   @Input() isStandalonePage = false;
 
   isScrolled = false;
+  scrollProgress = 0;
   mobileMenuOpen = false;
-  shouldOpenContact: boolean = false;
+  currentTheme: PortfolioTheme = 'dark';
   private observer?: IntersectionObserver;
+  shouldOpenContact = false;
 
   readonly navItems: NavItem[] = [
     { id: 'home', label: 'Home' },
@@ -33,10 +36,14 @@ export class NavigationBarComponent implements OnInit, OnDestroy {
 
   constructor(
     private router: Router,
-    private downloadService: DownloadFileService
-  ) { }
+    private downloadService: DownloadFileService,
+    private themeService: ThemeService
+  ) {}
 
   ngOnInit(): void {
+    this.themeService.theme$.subscribe((theme) => {
+      this.currentTheme = theme;
+    });
     this.onWindowScroll();
     if (!this.isStandalonePage) {
       this.setupSectionObserver();
@@ -47,9 +54,16 @@ export class NavigationBarComponent implements OnInit, OnDestroy {
     this.observer?.disconnect();
   }
 
+  toggleTheme(): void {
+    this.themeService.toggleTheme();
+  }
+
   @HostListener('window:scroll')
   onWindowScroll(): void {
-    this.isScrolled = window.scrollY > 24;
+    const scrollY = window.scrollY;
+    this.isScrolled = scrollY > 24;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    this.scrollProgress = docHeight > 0 ? Math.min(100, Math.round((scrollY / docHeight) * 100)) : 0;
   }
 
   @HostListener('document:keydown.escape')
@@ -77,10 +91,7 @@ export class NavigationBarComponent implements OnInit, OnDestroy {
     }
 
     this.activeSection = sectionId;
-    const el = document.getElementById(sectionId);
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
+    document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
   onClickDownloadCV() {
@@ -88,7 +99,6 @@ export class NavigationBarComponent implements OnInit, OnDestroy {
   }
 
   downloadResume(): void {
-    this.mobileMenuOpen = false;
     this.downloadService.downloadFile('assets/CV/Ramprakash_C_Senior_DotNet_Developer_CV.pdf').subscribe({
       next: (blob) => {
         const url = window.URL.createObjectURL(blob);

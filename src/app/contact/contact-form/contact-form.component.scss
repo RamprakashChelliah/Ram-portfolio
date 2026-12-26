@@ -1,14 +1,15 @@
+
 /* Modal Backdrop */
 .modal-backdrop {
     position: fixed;
     inset: 0;
     z-index: 1200;
-    background: rgba(2, 6, 23, 0.8);
+    background: rgba(2, 6, 23, 0.65);
     backdrop-filter: blur(8px);
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 45px 24px 24px 24px;
+    padding: 45px 24px 24px;
 }
 
 /* Modal Dialog */
@@ -19,10 +20,10 @@
     display: flex;
     flex-direction: column;
     overflow: hidden;
-    background: #0b1120;
+    background: var(--bg-secondary);
     border: 1px solid var(--border-accent);
     border-radius: var(--radius-md);
-    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45);
+    box-shadow: var(--shadow-md);
 }
 
 /* Modal Header */
@@ -31,6 +32,7 @@
     align-items: center;
     justify-content: space-between;
     padding: 12px 24px;
+    background: var(--bg-surface);
     border-bottom: 1px solid var(--border-subtle);
 
     h3 {
@@ -56,11 +58,12 @@
             font-size: 22px;
             width: 22px;
             height: 22px;
+            transition: transform 0.3s ease;
         }
 
         &:hover {
-            color: #fff;
-            background: rgba(255, 255, 255, 0.1);
+            color: var(--text-primary);
+            background: var(--bg-surface-hover);
 
             mat-icon {
                 transform: rotate(90deg);
@@ -72,7 +75,8 @@
 /* Modal Body */
 .modal-body {
     padding: 24px;
-    overflow-y: auto;
+    overflow-y: hidden;
+    background: var(--bg-secondary);
 
     form {
         width: 100%;
@@ -97,11 +101,84 @@
     }
 }
 
+
+// .modal-dialog {
+//     .mat-mdc-form-field {
+
+//         /* Input Background */
+//         --mdc-filled-text-field-container-color: var(--input-bg);
+
+//         /* Input Text */
+//         --mdc-filled-text-field-input-text-color: var(--text-primary);
+//         --mdc-outlined-text-field-input-text-color: var(--text-primary);
+
+//         /* Floating Label */
+//         --mdc-filled-text-field-label-text-color: var(--text-muted);
+//         --mdc-outlined-text-field-label-text-color: var(--text-muted);
+
+//         --mdc-filled-text-field-focus-label-text-color: var(--accent-primary);
+//         --mdc-outlined-text-field-focus-label-text-color: var(--accent-primary);
+
+//         /* Outlined Border */
+//         --mdc-outlined-text-field-outline-color: var(--border-medium);
+//         --mdc-outlined-text-field-hover-outline-color: var(--border-accent);
+//         --mdc-outlined-text-field-focus-outline-color: var(--accent-primary);
+
+//         /* Label */
+//         .mdc-floating-label {
+//             color: var(--text-muted) !important;
+//         }
+
+//         &.mat-focused .mdc-floating-label {
+//             color: var(--accent-primary) !important;
+//         }
+
+//         /* Placeholder - Always Keep Visible */
+//         .mat-mdc-input-element::placeholder {
+//             color: var(--text-muted) !important;
+//             opacity: 1 !important;
+//         }
+
+//         /* Input Text */
+//         .mat-mdc-input-element {
+//             color: var(--text-primary) !important;
+//             caret-color: var(--accent-primary);
+//         }
+
+//         /* Required Marker */
+//         .mat-mdc-form-field-required-marker {
+//             color: var(--accent-secondary);
+//         }
+
+//         /* Select */
+//         .mat-mdc-select-value,
+//         .mat-mdc-select-arrow {
+//             color: var(--text-primary);
+//         }
+
+//         /* Prefix and Suffix Icons */
+//         .mat-mdc-form-field-icon-prefix,
+//         .mat-mdc-form-field-icon-suffix {
+//             color: var(--text-muted);
+//         }
+
+//         /* Error */
+//         .mat-mdc-form-field-error {
+//             color: #ef4444;
+//         }
+
+//         /* Hint */
+//         .mat-mdc-form-field-hint {
+//             color: var(--text-muted);
+//         }
+//     }
+// }
+
+
 /* Form Actions */
 .form-actions {
     display: flex;
     justify-content: flex-end;
-    //margin-top: 12px;
 
     button {
         display: flex;
@@ -109,10 +186,11 @@
         gap: 8px;
         padding: 5px 22px;
         border-radius: 8px;
-        background: var(--accent-primary);
-        color: #fff;
+        background: var(--gradient-cta);
+        color: var(--btn-primary-text);
         font-family: var(--font-display);
         font-weight: 600;
+        border: none;
         transition: all 0.3s ease;
 
         mat-icon {
@@ -123,13 +201,15 @@
 
         &:hover:not(:disabled) {
             transform: translateY(-2px);
-            box-shadow: 0 6px 18px rgba(22, 169, 149, 0.25);
+            box-shadow: var(--shadow-glow);
         }
 
         &:disabled {
-            background: #475569;
-            color: #94a3b8;
+            background: var(--bg-surface-hover);
+            color: var(--text-dim);
             cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
         }
     }
 }

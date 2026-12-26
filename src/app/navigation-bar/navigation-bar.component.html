@@ -11,8 +11,12 @@
     <nav class="nav-desktop" aria-label="Primary navigation">
       <ul class="nav-list">
         <li *ngFor="let item of navItems">
-          <a [href]="'#' + item.id" class="nav-link" [class.active]="activeSection === item.id"
-            (click)="scrollToSection(item.id, $event)" [attr.aria-current]="activeSection === item.id ? 'page' : null">
+          <a
+            [href]="'#' + item.id"
+            class="nav-link"
+            [class.active]="activeSection === item.id"
+            (click)="scrollToSection(item.id, $event)"
+            [attr.aria-current]="activeSection === item.id ? 'page' : null">
             {{ item.label }}
           </a>
         </li>
@@ -20,25 +24,51 @@
     </nav>
 
     <div class="nav-actions">
+      <button
+        type="button"
+        class="theme-toggle-btn"
+        (click)="toggleTheme()"
+        [attr.aria-label]="currentTheme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'"
+        [matTooltip]="currentTheme === 'dark' ? 'Light theme' : 'Dark theme'">
+        <mat-icon>{{ currentTheme === 'dark' ? 'light_mode' : 'dark_mode' }}</mat-icon>
+      </button>
+
       <button type="button" class="btn btn-secondary nav-resume-btn" (click)="onClickDownloadCV()">
         <mat-icon>download</mat-icon>
         <span>Resume</span>
       </button>
 
-      <button type="button" class="mobile-toggle" (click)="toggleMobileMenu()" [attr.aria-expanded]="mobileMenuOpen"
-        aria-controls="mobile-navigation" aria-label="Toggle navigation menu">
+      <button
+        type="button"
+        class="mobile-toggle"
+        (click)="toggleMobileMenu()"
+        [attr.aria-expanded]="mobileMenuOpen"
+        aria-controls="mobile-navigation"
+        aria-label="Toggle navigation menu">
         <mat-icon>{{ mobileMenuOpen ? 'close' : 'menu' }}</mat-icon>
       </button>
     </div>
   </div>
 
+  <!-- Scroll Progress Indicator -->
+  <div class="scroll-progress-track" aria-hidden="true">
+    <div class="scroll-progress-bar" [style.width.%]="scrollProgress"></div>
+  </div>
+
   <!-- Mobile Navigation Drawer -->
-  <nav id="mobile-navigation" class="nav-mobile" [class.open]="mobileMenuOpen" aria-label="Mobile navigation"
+  <nav
+    id="mobile-navigation"
+    class="nav-mobile"
+    [class.open]="mobileMenuOpen"
+    aria-label="Mobile navigation"
     [attr.aria-hidden]="!mobileMenuOpen">
     <div class="container nav-mobile-inner">
       <ul class="mobile-nav-list">
         <li *ngFor="let item of navItems">
-          <a [href]="'#' + item.id" class="mobile-nav-link" [class.active]="activeSection === item.id"
+          <a
+            [href]="'#' + item.id"
+            class="mobile-nav-link"
+            [class.active]="activeSection === item.id"
             (click)="scrollToSection(item.id, $event)">
             <span>{{ item.label }}</span>
             <mat-icon>arrow_forward</mat-icon>

@@ -15,9 +15,9 @@ export class ContactComponent implements OnInit {
 
   contactForm!: FormGroup;
   isSubmitting = false;
+  shouldOpenContact = false;
   submitStatus: 'idle' | 'success' | 'error' = 'idle';
   copiedEmail = false;
-  shouldOpenContact: boolean = false;
 
   constructor(
     private emailService: EmailService,
@@ -29,6 +29,7 @@ export class ContactComponent implements OnInit {
   }
 
   formInitialize(): void {
+    this.isSubmitting = false;
     this.contactForm = new FormGroup({
       fullName: new FormControl('', [Validators.required, Validators.minLength(3)]),
       email: new FormControl('', [Validators.required, Validators.email]),
@@ -83,21 +84,29 @@ export class ContactComponent implements OnInit {
 
   onSubmit(): void {
     if (this.contactForm.invalid || this.isSubmitting) {
+      this.contactForm.markAllAsTouched();
       return;
     }
 
     this.isSubmitting = true;
     this.submitStatus = 'idle';
 
-    const fullName = this.contactForm.get('fullName')?.value;
-    const email = this.contactForm.get('email')?.value;
-    const message = this.contactForm.get('message')?.value;
+    const { fullName, email, message } = this.contactForm.value;
 
-    this.emailService.sendMail('Portfolio Contact Request', fullName, email, message).subscribe({
+    this.emailService.sendMail(
+      'Portfolio Contact Request',
+      fullName,
+      email,
+      message
+    ).subscribe({
       next: () => {
         this.isSubmitting = false;
         this.submitStatus = 'success';
-        this.formInitialize();
+
+        // Reset existing controls instead of recreating FormGroup
+        this.contactForm.reset();
+        this.contactForm.markAsPristine();
+        this.contactForm.markAsUntouched();
       },
       error: () => {
         this.isSubmitting = false;

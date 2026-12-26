@@ -1,47 +1,39 @@
 <div class="container">
-  <div class="section-header" appReveal>
-    <span class="section-eyebrow">Professional Experience</span>
-    <h2 class="section-title">5 years of backend engineering &amp; technical leadership</h2>
-    <p class="section-subtitle">
-      Progression from hands-on .NET Core developer to Backend Team Lead delivering multi-tenant enterprise SaaS.
-    </p>
-  </div>
+  <div class="editorial-layout">
+    <aside class="chapter-aside" appReveal>
+      <span class="chapter-index">03 / EXPERIENCE</span>
+      <h2 class="chapter-title">5 years of backend engineering &amp; leadership</h2>
+      <p class="chapter-subtitle">
+        Progression from hands-on .NET Core developer to Backend Team Lead delivering multi-tenant enterprise SaaS.
+      </p>
+    </aside>
 
-  <div class="timeline-wrapper">
-    <div class="timeline-rail" aria-hidden="true"></div>
-
-    <article class="experience-card glass-card" appReveal>
-      <div class="timeline-node" aria-hidden="true"></div>
-
-      <div class="exp-header">
-        <div>
-          <div class="exp-company-row">
-            <span class="exp-company">{{ company }}</span>
-            <span class="exp-duration">{{ duration }}</span>
+    <div class="chapter-body">
+      <article class="exp-editorial" appReveal>
+        <div class="exp-top">
+          <div>
+            <span class="exp-company">{{ company }} &bull; {{ duration }}</span>
+            <h3 class="exp-role">{{ role }}</h3>
           </div>
-          <h3 class="exp-role">{{ role }}</h3>
+          <span class="exp-period">{{ period }}</span>
         </div>
-        <div class="exp-period">
-          <mat-icon>calendar_today</mat-icon>
-          <span>{{ period }}</span>
+
+        <div class="exp-tags">
+          <span class="tech-pill" *ngFor="let tag of coreTags">{{ tag }}</span>
         </div>
-      </div>
 
-      <div class="exp-tags">
-        <span class="tech-pill" *ngFor="let tag of coreTags">{{ tag }}</span>
-      </div>
-
-      <div class="exp-groups">
-        <div class="exp-group" *ngFor="let group of groups">
-          <div class="exp-group-header">
-            <mat-icon>{{ group.icon }}</mat-icon>
-            <h4>{{ group.title }}</h4>
+        <div class="exp-groups">
+          <div class="exp-group-row" *ngFor="let group of groups">
+            <div class="exp-group-label">
+              <mat-icon>{{ group.icon }}</mat-icon>
+              <h4>{{ group.title }}</h4>
+            </div>
+            <ul class="exp-points">
+              <li *ngFor="let point of group.points">{{ point }}</li>
+            </ul>
           </div>
-          <ul class="exp-points">
-            <li *ngFor="let point of group.points">{{ point }}</li>
-          </ul>
         </div>
-      </div>
-    </article>
+      </article>
+    </div>
   </div>
 </div>

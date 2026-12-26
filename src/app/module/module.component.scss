@@ -90,7 +90,7 @@
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  background: #0b1120;
+  background: var(--bg-secondary);
   border-color: var(--border-accent);
 }
 
@@ -115,7 +115,7 @@
   height: 36px;
   border-radius: 8px;
   border: 1px solid var(--border-subtle);
-  background: rgba(15, 23, 42, 0.8);
+  background: var(--bg-surface);
   color: var(--text-secondary);
   display: inline-flex;
   align-items: center;
@@ -157,7 +157,7 @@
 .detail-block {
   padding: 18px;
   border-radius: var(--radius-md);
-  background: rgba(7, 11, 20, 0.65);
+  background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
 
   h5 {
